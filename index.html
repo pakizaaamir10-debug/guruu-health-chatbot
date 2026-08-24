@@ -1,0 +1,1244 @@
+
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Guru - Asian Health Expert</title>  
+    <style>  
+        /* Global Styles */  
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }  
+        
+        /* Animated Background Slideshow */  
+        .hero-background {  
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;  
+            z-index: -1; background-size: cover; background-position: center;  
+            animation: changeBackground 20s infinite;  
+        }  
+
+        @keyframes changeBackground {  
+            0% { background-image: url('b1.png'); }  
+            25% { background-image: url('b2.png'); }  
+            50% { background-image: url('b3.png'); }  
+            75% { background-image: url('b4.png'); }  
+            100% { background-image: url('b1.png'); }  
+        }  
+
+        /* Center Content Styling */  
+        .hero-text {  
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);  
+            text-align: center; color: white; width: 80%;  
+        }  
+        .hero-text h1 { font-size: 60px; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }  
+        .hero-text p { font-size: 22px; margin-bottom: 25px; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }  
+        .hero-btn {   
+            padding: 15px 40px; background: #ffab40; border: none; border-radius: 30px;  
+            font-size: 18px; font-weight: bold; cursor: pointer; color: #4a3728;  
+            transition: 0.3s;  
+        }  
+        .hero-btn:hover { background: #fff; }  
+
+        /* Navbar styling */  
+        .navbar {  
+            display: flex; align-items: center; padding: 10px 40px;  
+            background-color: rgba(74, 55, 40, 0.9); color: #fff;  
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);  
+        }  
+        .logo-img {   
+            height: 80px; width: 80px; border-radius: 50%;   
+            object-fit: cover; border: 2px solid #fff; cursor: pointer; margin-right: 20px; padding: 5px; background: white;
+        }  
+        .nav-item { position: relative; margin: 0 15px; cursor: pointer; padding: 15px 0; font-weight: 500; }  
+        .nav-item:hover { color: #ffab40; }  
+        .dropdown {  
+            display: none; position: absolute; background: #fff; color: #333;  
+            padding: 15px; border-radius: 8px; top: 100%; left: 0; width: 220px;  
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000;  
+        }  
+        .nav-item:hover .dropdown { display: block; }  
+        .dropdown p { margin: 8px 0; padding: 5px; cursor: pointer; border-bottom: 1px solid #eee; }  
+        .dropdown p:hover { color: #4a3728; font-weight: bold; }  
+        .btn {   
+            padding: 8px 20px; border-radius: 20px; border: 1px solid #fff;   
+            background: transparent; color: white; cursor: pointer; transition: 0.3s;  
+        }  
+        .btn:hover { background: #fff; color: #4a3728; }  
+        select {   
+            background: transparent; color: white; border: 1px solid #fff;   
+            padding: 8px 15px; border-radius: 20px; margin-left: 10px; cursor: pointer;  
+        }  
+
+        /* Chatbot Styling */  
+        #chat-icon-wrapper { position: fixed; bottom: 30px; right: 30px; z-index: 1001; display: flex; align-items: center; gap: 20px; cursor: pointer; }  
+        #message-bubble { background: white; padding: 12px 20px; border-radius: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); color: #333; font-weight: bold;font-size: 16px; overflow: hidden;}  
+        #chat-icon { width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.3); overflow: hidden; }  
+        #chat-icon img { width: 100%; height: 100%; object-fit: cover; }  
+       #chat-container{
+    position:fixed;
+    right:20px;
+    bottom:120px;
+
+    width:700px;
+    max-width:95%;
+
+    height:500px;
+    max-height:calc(100vh - 150px);
+
+    background:#fff;
+    border-radius:32px;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    z-index:1002;
+}
+        .chat-header{
+      height: 90px;      
+    background:#fff;
+    justify-content: space-between;
+    color:#222;
+    padding:0px 25px;
+    display:flex;
+    align-items:center;
+    
+}
+
+.chat-header img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+.chat-header h3{
+    margin:0;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.chat-header p{
+    margin:2px 0 0;
+    font-size:13px;
+    color:#777;
+}
+        .chat-body { flex: 1; padding: 15px; overflow-y: auto; }  
+        .chat-body::-webkit-scrollbar{
+    width:5px;
+}
+
+.chat-body::-webkit-scrollbar-thumb{
+    background:#ddd;
+    border-radius:20px;
+}
+        .chat-footer{
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-top:1px solid #eee;
+    background:#fff;
+}
+
+.chat-footer input{
+    flex:1;
+    padding:14px 18px;
+    border:1px solid #e7e7e7;
+    border-radius:25px;
+    outline:none;
+    font-size:15px;
+}
+
+.clear-btn{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 10px;
+    background:transparent;
+    border:none;
+    color:#777;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.clear-btn:hover{
+    color:#4a3728;
+}
+
+.send-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:12px;
+    background: #c96c58;
+    color:#fff;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.send-btn:hover{
+    background:#c97861;
+}  
+
+.topic-buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+
+.topic-buttons button{
+
+padding:18px;
+
+text-align:left;
+
+border-radius:18px;
+
+background:white;
+
+border:1px solid #eee;
+
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+height:85px;
+}
+
+.topic-buttons button:hover{
+
+background:#FFF5ED;
+
+border-color:#d98b73;
+
+transform:translateY(-2px);
+
+transition:.3s;
+}
+.topic-card{
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:18px;
+    padding:18px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.topic-card:hover{
+    background:#FFF5ED;
+    border-color:#d98b73;
+}
+
+.topic-card b{
+    font-size:18px;
+    color:#333;
+}
+
+.topic-card small{
+    display:block;
+    margin-top:8px;
+    color:#777;
+    font-size:13px;
+}
+.typing-bubble{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: transparent;
+}
+
+.typing-box{
+    background:#f4f4f4;
+    padding:12px 15px;
+    border-radius: 20px;
+    display:flex;
+    gap:5px;
+}
+
+.typing-box span{
+    width:8px;
+    height:8px;
+    background:#bdbdbd;
+    border-radius:50%;
+    animation:typing 1.4s infinite;
+}
+
+.typing-box span:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing-box span:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes typing{
+    0%,80%,100%{
+        transform:scale(.7);
+        opacity:.5;
+    }
+    40%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+.typing-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Yeh avatar ko circle banata hai */
+    object-fit: cover;
+    overflow:hidden;
+    object-position: center;
+    display: block;
+    background: transparent; /* White background for the avatar itself */
+    border: none; /* Optional: Ek halka border jodta hai */
+    box-shadow: none; /* Optional: Halki parchhai */
+    animation: guruBounce 1s ease-in-out infinite;
+    mix-blend-mode: multiply;
+}
+
+@keyframes guruBounce{
+    0%{
+        transform:translateY(0px) scale(1);
+    }
+    25%{
+        transform:translateY(-4px) scale(1.05);
+    }
+    50%{
+        transform:translateY(0px) scale(1);
+    }
+    75%{
+        transform:translateY(-2px) scale(1.03);
+    }
+    100%{
+        transform:translateY(0px) scale(1);
+    }
+}
+/* ===========================
+   Explore Natural Remedies
+=========================== */
+
+.explore-section{
+    background:#ffffff;
+    padding:90px 60px;
+}
+
+.explore-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.explore-heading h2{
+    display:inline-block;
+    padding:18px 120px;
+    border-radius:50px;
+    background:linear-gradient(90deg,#fde6d6,#f7c9a8);
+    color:#c74b58;
+    font-size:48px;
+    font-weight:700;
+    transition:0.4s ease;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.explore-heading h2:hover{
+    background:linear-gradient(90deg,#c96c58,#ffb347);
+    color:white;
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 12px 30px rgba(0,0,0,0.18);
+}
+
+.explore-heading p{
+    font-size:18px;
+    color:#666;
+    max-width:700px;
+    margin:auto;
+    line-height:30px;
+}
+
+.remedy-grid{
+    display:flex;
+    flex-wrap: wrap;
+    gap:20px;
+    padding: 0 20px;
+    justify-content: center;
+}
+
+.card{
+    flex: 1 1 calc(25% - 20px);
+    height:300px;
+    position:relative;
+    overflow:hidden;
+    border-radius: 25px;
+    cursor:pointer;
+}
+.large
+{
+flex: 1 1 calc(25% - 20px);
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.large{
+    grid-row:1 / span 2;
+}
+
+.overlay{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    padding:25px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+.overlay h3{
+    font-size:34px;
+    margin:0 0 10px;
+}
+
+.overlay p{
+    margin:0 0 15px;
+}
+
+.overlay button{
+    border:none;
+    background:#ffb347;
+    color:#333;
+    padding:10px 22px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero-section{
+    position:relative;
+    height:100vh;
+    overflow: hidden;
+}
+
+.guru-video{
+position:relative;
+height:650px;
+overflow:hidden;
+}
+
+.guru-video video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.guru-overlay{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:white;
+width:80%;
+}
+
+.guru-overlay h1{
+font-size:65px;
+font-weight:bold;
+line-height:1.2;
+}
+
+.guru-overlay span{
+color:#f4b04f;
+}
+
+.guru-overlay p{
+font-size:20px;
+margin:25px 0;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.guru-overlay button{
+padding:16px 35px;
+border:none;
+border-radius:40px;
+background:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.guru-overlay button:hover{
+background:#f4b04f;
+color:white;
+}
+
+/* ==========================
+   WHY GURU SECTION
+========================== */
+
+.why-guru{
+    background:#fff;
+    padding:90px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+}
+
+.why-left{
+    width:55%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.feature-card{
+    display:flex;
+    gap:15px;
+    background:#fff;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    width:60px;
+    height:60px;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    background:#f7e3cf;
+}
+
+.feature-card h3{
+    margin:0;
+    color:#333;
+    font-size:20px;
+}
+
+.feature-card p{
+    margin-top:8px;
+    color:#666;
+    line-height:24px;
+}
+
+.why-right{
+    width:45%;
+    position:relative;
+}
+
+.why-right img{
+    width:100%;
+    border-radius:25px;
+    display:block;
+}
+
+.image-text{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    text-align:center;
+    background:rgba(0,0,0,.45);
+    border-radius:25px;
+}
+
+.image-text h2{
+    font-size:46px;
+    margin-bottom:15px;
+}
+
+.image-text p{
+    font-size:20px;
+    width:80%;
+}
+
+/*========== FOOTER ==========*/
+
+.guru-footer{
+    background:#e9b47f;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:60px 80px;
+    flex-wrap:wrap;
+}
+
+.footer-logo img{
+    width:170px;
+}
+
+.footer-menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.footer-menu h3{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.footer-menu a{
+    text-decoration:none;
+    color:#444;
+    transition:.3s;
+}
+
+.footer-menu a:hover{
+    color:#8B5E3C;
+}
+
+.footer-newsletter{
+    max-width:350px;
+}
+
+.footer-newsletter h3{
+    color:#333;
+}
+
+.footer-newsletter p{
+    color:#555;
+    line-height:25px;
+}
+
+.newsletter-box{
+    display:flex;
+    margin-top:20px;
+}
+
+.newsletter-box input{
+    flex:1;
+    padding:13px;
+    border:none;
+    outline:none;
+    border-radius:8px 0 0 8px;
+}
+
+.newsletter-box button{
+    background:#222;
+    color:#fff;
+    border:none;
+    padding:13px 22px;
+    border-radius:0 8px 8px 0;
+    cursor:pointer;
+}
+
+.newsletter-box button:hover{
+    background:#8B5E3C;
+}
+
+.footer-bottom{
+    background:#d89d63;
+    text-align:center;
+    padding:18px;
+    color:#333;
+    font-weight:600;
+}
+    </style>  
+</head>  
+<body>  
+    <section class="hero-section">
+
+<div class="hero-background"></div>
+
+    <div class="navbar">  
+        <img src="guuru.png" alt="Guru Logo" class="logo-img">  
+        <div class="nav-item">Shop by Category ▾  
+            <div class="dropdown">  
+                <p>Digestive Aids</p><p>Immunity Spices</p><p>Traditional Herbs</p>  
+            </div>  
+        </div>  
+        <div class="nav-item">Healthy Living ▾  
+            <div class="dropdown"><p>Daily Wellness</p><p>Natural Healing</p></div>  
+        </div>  
+        <div class="nav-item">Authentic Asian Recipes ▾  
+            <div class="dropdown"><p>Healing Soups</p><p>Herbal Teas</p><p>Medicinal Curries</p></div>  
+        </div>  
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">  
+            <button class="btn">Login</button><button class="btn">Contact Us</button>  
+            <select><option>Netherlands</option><option>Pakistan</option></select>  
+            <select><option>P - PKR</option><option>$ - USD</option></select>  
+        </div>  
+    </div>  
+
+    <div class="hero-text">  
+        <h1>Guru: Your Natural Health Companion</h1>  
+        <p>Bridging ancient herbal wisdom with modern daily wellness.</p>  
+        <button class="hero-btn">Consult Village Doctor</button>  
+    </div>  
+    </section>
+<section class="explore-section">
+
+
+<div class="explore-heading">
+
+<h2>Explore Natural Remedies</h2>
+
+<p>
+Discover authentic herbal remedies from across Asia. Learn about medicinal herbs, healthy spices and natural wellness solutions.
+</p>
+
+</div>
+
+<div class="remedy-grid">
+
+<div class="card large">
+
+<img src="Digestion.jpg">
+
+<div class="overlay">
+
+<h3>Digestive Health</h3>
+
+<p>Improve digestion naturally with ginger, fennel and mint.</p>
+
+<button>Explore →</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="immunity.jpeg">
+
+<div class="overlay">
+
+<h3>Immunity Boost</h3>
+
+<p>Turmeric, Honey & Black Pepper</p>
+
+<button>Explore →</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="pain.jpeg">
+
+<div class="overlay">
+
+<h3>Natural Pain Relief</h3>
+
+<p>Clove, Cinnamon & Herbal Oils</p>
+
+<button>Explore →</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="tea.jpg">
+
+<div class="overlay">
+
+<h3>Healthy Herbal Tea</h3>
+
+<p>Chamomile • Tulsi • Green Tea</p>
+
+<button>Explore →</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="guru-video">
+
+<video autoplay muted loop playsinline>
+    <source src="guru-video.mp4" type="video/mp4">
+</video>
+
+<div class="guru-overlay">
+
+<h1>
+Natural Healing.<br>
+<span>Naturally Better.</span>
+</h1>
+
+<p>
+Discover herbal remedies, medicinal spices and natural wellness tips inspired by traditional Asian wisdom.
+</p>
+
+<button>Explore Herbal Remedies</button>
+
+</div>
+
+</section>
+<section class="why-guru">
+
+<div class="why-left">
+
+<div class="feature-card">
+<div class="icon">🌿</div>
+<div>
+<h3>100% Natural Herbs</h3>
+<p>Authentic herbal ingredients sourced from trusted farms.</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="icon">🍯</div>
+<div>
+<h3>Traditional Remedies</h3>
+<p>Ancient herbal wisdom for everyday wellness.</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="icon">💚</div>
+<div>
+<h3>Healthy Living</h3>
+<p>Daily wellness guidance using natural herbs and spices.</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="icon">🌱</div>
+<div>
+<h3>Medicinal Spices</h3>
+<p>Turmeric, Ginger, Cinnamon and more for better health.</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="icon">🍃</div>
+<div>
+<h3>Wellness Guidance</h3>
+<p>Trusted recommendations for a balanced lifestyle.</p>
+</div>
+</div>
+
+<div class="feature-card">
+<div class="icon">🥗</div>
+<div>
+<h3>Healthy Recipes</h3>
+<p>Nutritious recipes made with healing herbs and spices.</p>
+</div>
+</div>
+
+</div>
+
+<div class="why-right">
+
+<img src="why-guru.jpg" alt="Why Guru">
+
+<div class="image-text">
+
+<h2>Why Choose Guru AI</h2>
+
+<p>Your trusted companion for natural healing and healthy living.</p>
+
+</div>
+
+</div>
+
+</section>
+    
+    <!-- Chat Icon -->  
+    <div id="chat-icon-wrapper" onclick="toggleChat()">  
+        <div id="message-bubble">Hey, I can help you</div>  
+        <div id="chat-icon"><img src="photo.jpeg" alt="Guru Chatbot"></div>  
+    </div>  
+
+    <!-- Chat Interface -->  
+    <div id="chat-container">  
+       <div class="chat-header">
+
+    <div style="display:flex;align-items:center;gap:20px;">
+
+        <img src="logoo.jpeg.jpeg" width="80px" height="80px" border-radius="50%;">
+
+
+    </div>
+
+    <div style="margin-left:auto;display:flex;align-items:center;gap:20px;">
+
+        <span onclick="clearChat()" style="cursor:pointer;font-weight:bold;margin-right:10px;">
+            🗑 Clear
+        </span>
+
+        <span onclick="toggleChat()" style="cursor:pointer;font-size:30px;color: #333;">
+            ✕
+        </span>
+
+    </div>
+
+</div>  
+       <div class="chat-body">
+
+<div class="guru-message">
+
+<p style="font-size:12px;letter-spacing:2px;color:#999;">
+GURU FOR ASIAN SPICES
+</p>
+
+<h2>
+Hi there! 👋
+</h2>
+
+<p>
+Hi there! I'm here to help with natural remedies and healthy spices. How can I help today?
+</p>
+
+<p style="font-size:12px;
+letter-spacing:2px;
+margin-top:25px;
+color:#999;">
+TRY ONE OF THESE
+</p>
+
+<div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+<div class="topic-card" onclick="selectTopic('Spice Benefits')">
+    <b>🌶️ Spice Benefits</b><br>
+    <small>Discover the health benefits of natural spices.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Herbal Remedies')">
+    <b>🌿 Herbal Remedies</b><br>
+    <small>Learn about traditional herbal remedies.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Health Benefits')">
+    <b>❤️ Health Benefits</b><br>
+    <small>Natural wellness tips for everyday health.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Healthy Recipes')">
+    <b>🥗 Healthy Recipes</b><br>
+    <small>Explore healthy recipe ideas.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Medicinal Herbs')">
+    <b>🍃 Medicinal Herbs</b><br>
+    <small>Discover powerful medicinal herbs.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Natural Ingredients')">
+    <b>🌱 Natural Ingredients</b><br>
+    <small>Learn about healthy natural ingredients.</small>
+</div>
+
+</div>
+
+</div>
+
+</div> 
+       <div class="chat-footer">
+    <input type="text" id="chat-input" placeholder="Select a topic or type your question...">
+   
+    
+
+    <button class="send-btn" onclick="sendMessage()">
+        ➤
+    </button>
+</div>  
+    </div>  
+
+<script>
+const chatContainer = document.getElementById("chat-container");
+const chatBody = document.querySelector(".chat-body");
+const input = document.getElementById("chat-input");
+
+function toggleChat() {
+
+    const bubble = document.getElementById("message-bubble");
+
+    if(chatContainer.style.display === "flex"){
+
+        chatContainer.style.display = "none";
+        bubble.style.display = "block";
+
+    }else{
+
+        chatContainer.style.display = "flex";
+        bubble.style.display = "none";
+
+    }
+}
+
+
+function clearChat() {
+
+chatBody.innerHTML = `
+
+<div style="display:flex;align-items:flex-start;gap:15px;margin-bottom:20px;">
+
+<img src="photo.jpeg"
+     style="width:60px;height:60px;border-radius:50%;object-fit:cover;">
+
+<div style="flex:1;">
+
+<p style="
+font-size:13px;
+letter-spacing:4px;
+color:#A0AEC0;
+margin-bottom:10px;
+font-weight:600;">
+GURU FOR ASIAN SPICES
+</p>
+
+<div style="
+background:#F9FAFB;
+border:1px solid #E5E7EB;
+border-radius:18px;
+padding:18px;">
+
+Hi there! I'm here to help with natural remedies and healthy spices. How can I help?
+
+</div>
+
+</div>
+
+</div>
+
+<p style="
+font-size:13px;
+letter-spacing:4px;
+color:#A0AEC0;
+font-weight:600;
+margin:25px 0 15px;">
+TRY ONE OF THESE
+</p>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;">
+
+<div class="topic-card" onclick="selectTopic('Spice Benefits')">
+<b>🌶️ Spice Benefits</b><br>
+<small>Discover the health benefits of natural spices.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Herbal Remedies')">
+<b>🌿 Herbal Remedies</b><br>
+<small>Explore traditional herbal remedies.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Health & Wellness')">
+<b>❤️ Health & Wellness</b><br>
+<small>Learn natural wellness tips.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Healthy Recipes')">
+<b>🥗 Healthy Recipes</b><br>
+<small>Explore delicious healthy recipe ideas.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Medicinal Herbs')">
+<b>🍃 Medicinal Herbs</b><br>
+<small>Learn about traditional medicinal herbs.</small>
+</div>
+
+<div class="topic-card" onclick="selectTopic('Natural Ingredients')">
+<b>🌱 Natural Ingredients</b><br>
+<small>Discover healthy natural ingredients.</small>
+</div>
+
+</div>
+
+`;
+
+}
+
+async function sendMessage() {
+
+
+    const message = input.value.trim();
+
+    if(message==="") return;
+
+    chatBody.innerHTML += `
+<div style="text-align:right;margin:10px 0;">
+    <span style="background:#F3F3F3;color:#333;padding:10px 15px;border-radius:15px;display:inline-block;">
+        ${message}
+    </span>
+</div>`;
+
+    input.value="";
+    const typingId="guruTyping";
+
+chatBody.innerHTML+=`
+<div class="typing-bubble" id="${typingId}">
+<video autoplay loop muted playsinline
+        style="width:90px;height:90px;object-fit:contain;">
+        <source src="typing-animation.mp4" type="video/mp4">
+    </video>
+<div class="typing-box">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>`;
+
+chatBody.scrollTop=chatBody.scrollHeight;
+
+    try{
+
+
+        const response = await fetch("https://n8n-b8rr.srv1769324.hstgr.cloud/webhook/Guru",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                chatInput:message
+            })
+
+        });
+
+        const data = await response.json();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        document.getElementById(typingId)?.remove();
+
+        let reply="Sorry, I couldn't understand.";
+
+        if(data.output){
+            reply=data.output;
+           
+        }
+        else if(data.text){
+            reply=data.text;
+        }
+        else if(data.message){
+            reply=data.message;
+            
+        }
+
+        reply = reply
+    .trim()                     // start aur end ki extra spaces hata dega
+    .replace(/^\s+/, "")        // starting ki blank spaces remove
+    .replace(/\n+/g, "<br>")    // new lines ko <br> banaye
+    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+
+chatBody.innerHTML += `
+<div style="display:flex;align-items:flex-start;gap:10px;margin:15px 0;">
+    <img src="photo.jpeg"
+    style="width:45px;height:45px;border-radius:50%;">
+    <div style="background:#f4f4f4;padding:10px 15px;border-radius:15px;white-space:pre-wrap;">
+        ${reply}
+    </div>
+</div>`;
+        chatBody.scrollTop=chatBody.scrollHeight;
+
+    }catch(error){
+        document.getElementById(typingId)?.remove();
+
+        chatBody.innerHTML+=`
+        <div style="display:flex;align-items:flex-start;gap:10px;margin:15px 0;">
+            <img src="photo.jpeg"
+            style="width:45px;height:45px;border-radius:50%;">
+            <div style="background:#f4f4f4;padding:10px 15px;border-radius:15px;">
+                Unable to connect with Guru.
+            </div>
+        </div>`;
+    }
+
+}
+
+input.addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        sendMessage();
+    }
+});
+
+function selectTopic(topic) {
+
+    const topics = {
+        "Spice Benefits": "I want to learn more about spice health benefits.",
+        "Herbal Remedies": "I want to learn about herbal remedies.",
+        "Health & Wellness": "I want to improve my health and wellness.",
+        "Healthy Recipes": "I'm looking for healthy recipes.",
+        "Medicinal Herbs": "I want to learn about medicinal herbs.",
+        "Natural Ingredients": "I want to learn about natural ingredients."
+    };
+
+    input.value = topics[topic] || topic;
+    input.focus();
+
+}
+
+clearChat();
+
+
+
+</script>
+<footer class="guru-footer">
+
+<div class="footer-logo">
+<img src="guuru.png" alt="Guru Logo">
+</div>
+
+<div class="footer-menu">
+<h3>Quick Links</h3>
+
+<a href="#">Home</a>
+<a href="#">Natural Remedies</a>
+<a href="#">Healthy Living</a>
+<a href="#">Herbal Recipes</a>
+<a href="#">Contact Us</a>
+</div>
+
+<div class="footer-newsletter">
+
+<h3>Wellness Newsletter</h3>
+
+<p>
+Get herbal remedies, healthy recipes and wellness tips delivered to your inbox.
+</p>
+
+<div class="newsletter-box">
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</div>
+
+</div>
+
+</footer>
+
+<div class="footer-bottom">
+© 2026 Guru AI | Powered by IT Solutions Worldwide
+</div>
+   
+</body>  
+</html>
